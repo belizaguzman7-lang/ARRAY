@@ -1,0 +1,264 @@
+Ejercicio 1: Registro de Edades
+
+java
+package ejercicio1;
+import java.util.Scanner;
+
+public class RegistroEdades {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] edades = new int[10];
+        
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Edad " + (i+1) + ": ");
+            edades[i] = sc.nextInt();
+        }
+        
+        System.out.println("\nEdades: " + java.util.Arrays.toString(edades));
+    }
+}
+
+Ejercicio 2: Estadísticas de Edades
+
+java
+package ejercicio2;
+import java.util.Scanner;
+
+public class EstadisticasEdades {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] e = new int[10];
+        int suma = 0;
+        
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Edad " + (i+1) + ": ");
+            e[i] = sc.nextInt();
+            suma += e[i];
+        }
+        
+        int max = e[0], min = e[0];
+        for (int edad : e) {
+            if (edad > max) max = edad;
+            if (edad < min) min = edad;
+        }
+        
+        System.out.printf("Mayor: %d | Menor: %d | Promedio: %.2f", max, min, suma/10.0);
+    }
+}
+
+
+Ejercicio 3: Buscar Número
+
+java
+package ejercicio3;
+import java.util.Scanner;
+
+public class BuscarNumero {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] nums = new int[15];
+        
+        for (int i = 0; i < 15; i++) {
+            System.out.print("Nº " + (i+1) + ": ");
+            nums[i] = sc.nextInt();
+        }
+        
+        System.out.print("Buscar: ");
+        int buscar = sc.nextInt();
+        
+        for (int i = 0; i < 15; i++) {
+            if (nums[i] == buscar) {
+                System.out.println(" Encontrado en posición " + i);
+                return;
+            }
+        }
+        System.out.println("No existe");
+    }
+}
+
+
+Ejercicio 4: Ordenar Calificaciones
+
+java
+package ejercicio4;
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class OrdenarCalificaciones {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] notas = new int[8];
+        
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i+1) + ": ");
+            notas[i] = sc.nextInt();
+        }
+        
+        Arrays.sort(notas);
+        System.out.println("Ordenado: " + Arrays.toString(notas));
+        System.out.println("Menor: " + notas[0] + " | Mayor: " + notas[7]);
+    }
+}
+
+
+Ejercicio 5: Copiar Array
+
+java
+package ejercicio5;
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class CopiarArray {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] original = new int[10];
+        
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Nº " + (i+1) + ": ");
+            original[i] = sc.nextInt();
+        }
+        
+        int[] copia = Arrays.copyOf(original, 10);
+        System.out.println("Original: " + Arrays.toString(original));
+        System.out.println("Copia: " + Arrays.toString(copia));
+    }
+}
+
+
+Ejercicio 6: Matriz de Temperaturas
+
+java
+package ejercicio6;
+import java.util.Scanner;
+
+public class MatrizTemperaturas {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[][] temp = new int[4][7];
+        
+        for (int s = 0; s < 4; s++) {
+            System.out.println("Semana " + (s+1));
+            for (int d = 0; d < 7; d++) {
+                System.out.print("Día " + (d+1) + ": ");
+                temp[s][d] = sc.nextInt();
+            }
+        }
+        
+        System.out.println("\n  L  M  X  J  V  S  D");
+        for (int s = 0; s < 4; s++) {
+            System.out.print("S" + (s+1) + " ");
+            for (int d = 0; d < 7; d++) {
+                System.out.print(temp[s][d] + "  ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+Ejercicio 7: Buscaminas
+
+java
+package ejercicio7;
+import java.util.Random;
+
+public class Buscaminas {
+    public static void main(String[] args) {
+        Random r = new Random();
+        char[][] t = new char[5][5];
+        int minas = 0;
+        
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
+                t[i][j] = r.nextBoolean() ? '*' : 'X';
+                if (t[i][j] == '*') minas++;
+            }
+        }
+        
+        System.out.println("  0 1 2 3 4");
+        for (int i = 0; i < 5; i++) {
+            System.out.print(i + " ");
+            for (int j = 0; j < 5; j++) {
+                System.out.print(t[i][j] + " ");
+            }
+            System.out.println();
+        }
+        System.out.println(" Minas: " + minas);
+    }
+}
+
+
+Ejercicio 8: Agenda Telefónica
+
+java
+package ejercicio8;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class AgendaTelefonica {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> contactos = new ArrayList<>();
+        int op;
+        
+        do {
+            System.out.println("\n1.Agregar 2.Ver 3.Buscar 4.Salir");
+            op = sc.nextInt(); sc.nextLine();
+            
+            if (op == 1) {
+                System.out.print("Nombre: ");
+                contactos.add(sc.nextLine());
+                System.out.println("Agregado");
+            } else if (op == 2) {
+                for (int i = 0; i < contactos.size(); i++) 
+                    System.out.println((i+1) + ". " + contactos.get(i));
+            } else if (op == 3) {
+                System.out.print("Buscar: ");
+                String nombre = sc.nextLine();
+                System.out.println(contactos.contains(nombre) ? " Encontrado" : " No existe");
+            }
+        } while (op != 4);
+        System.out.println("Adiós");
+    }
+}
+
+Ejercicio 9: Lista de Compras
+
+java
+package ejercicio9;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class ListaCompras {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> productos = new ArrayList<>();
+        int op;
+        
+        do {
+            System.out.println("\n1.Agregar 2.Eliminar 3.Modificar 4.Ver 5.Salir");
+            op = sc.nextInt(); sc.nextLine();
+            
+            if (op == 1) {
+                System.out.print("Producto: ");
+                productos.add(sc.nextLine());
+                System.out.println("Agregado");
+            } else if (op == 2) {
+                System.out.print("Eliminar: ");
+                System.out.println(productos.remove(sc.nextLine()) ? " Eliminado" : "No existe");
+            } else if (op == 3) {
+                System.out.print("Posición: ");
+                int pos = sc.nextInt(); sc.nextLine();
+                if (pos >= 0 && pos < productos.size()) {
+                    System.out.print("Nuevo nombre: ");
+                    productos.set(pos, sc.nextLine());
+                    System.out.println("Modificado");
+                } else System.out.println("Posición inválida");
+            } else if (op == 4) {
+                for (int i = 0; i < productos.size(); i++) 
+                    System.out.println(i + ". " + productos.get(i));
+                if (productos.isEmpty()) System.out.println("Lista vacía");
+            }
+        } while (op != 5);
+        System.out.println(" ¡Buenas compras!");
+    }
+}
